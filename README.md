@@ -23,7 +23,7 @@ Tài liệu chính để người phát triển hoặc AI ở cuộc trò chuy�
 - Người dùng đã yêu cầu **không xây đăng nhập và nhắn tin**. Không tự thêm lại các tính năng này.
 - Tính năng **đặt commission riêng** trên website: lưu yêu cầu và ảnh tham chiếu thực sự.
 - Đã xóa các link Twitter, Instagram, TikTok khỏi sidebar.
-- Có tab **Contact** cạnh **Portfolio**. Email người dùng đã cung cấp: `alwaysalelecats@gmail.com`, có link `mailto:`. Đây là email liên hệ portfolio, khác email tác giả Git.
+- Có tab **Contact** cạnh **Portfolio**. Email người dùng đã cung cấp: `catbyalwaysalele@gmail.com`, có link `mailto:`. Đây là email liên hệ portfolio, khác email tác giả Git.
 - Người dùng đang xem và thử bản **local**. Các thay đổi local không tự đồng nghĩa với thay đổi bản hosted.
 
 ## Trạng thái hiện tại
@@ -32,7 +32,7 @@ Tài liệu chính để người phát triển hoặc AI ở cuộc trò chuy�
 | --- | --- |
 | Commissions | 7 dịch vụ, nhóm PETS / Other, giá USD, slideshow, chi tiết và terms |
 | Portfolio | 9 tác phẩm, gallery, lọc tag/commission, chi tiết và chuyển ảnh |
-| Contact | Email `alwaysalelecats@gmail.com`, có link mở ứng dụng email |
+| Contact | Email `catbyalwaysalele@gmail.com`, có link mở ứng dụng email |
 | Lưu dịch vụ / thích tranh | Lưu trên thiết bị qua localStorage; không đồng bộ tài khoản |
 | Đặt commission | 3 bước: Customize → Your details → Review; lưu qua API |
 | Biên nhận | Request ID, khóa riêng, file TXT tải xuống và tra cứu yêu cầu |
@@ -61,7 +61,7 @@ Thông tin profile, badge, review và mức giá được lấy từ trang ngu�
 
 - GitHub repository: https://github.com/lvquang98vp/alwaysalele-portfolio
 - Remote `origin`: `https://github.com/lvquang98vp/alwaysalele-portfolio.git`; `remote.pushDefault=origin`.
-- Email tác giả commit bắt buộc cho project: `lv.quang.98.vp@gmail.com`, cấu hình bằng `git config --local user.email`. Đây là email Git, **không phải email Contact của portfolio** (`alwaysalelecats@gmail.com`).
+- Email tác giả commit bắt buộc cho project: `lv.quang.98.vp@gmail.com`, cấu hình bằng `git config --local user.email`. Đây là email Git, **không phải email Contact của portfolio** (`catbyalwaysalele@gmail.com`).
 - Trước khi commit/push, kiểm tra `git config user.email` và `git remote -v`. Không sửa Git config global hoặc rewrite lịch sử cũ chỉ để đổi email.
 - Email commit không quyết định tài khoản đăng nhập GitHub; push vẫn cần credentials có quyền trên repository. Cấu hình remote chưa chứng minh đã push thành công.
 - Remote GitHub riêng với repository hosting do Sites quản lý; giữ project ID và luồng publish Sites khi dùng hosting hiện có.
@@ -238,6 +238,17 @@ WebMCP feature-detect trong browser: `list_commission_services` đọc catalog; 
 - Log mới xác nhận build thành công nhưng script deploy dừng vì thiếu D1 variable. Đổi `scripts/deploy-cloudflare.mjs` để D1/R2 optional cho lần tạo Worker đầu; thiếu biến sẽ bỏ binding local khỏi config và cảnh báo. Giá trị sai vẫn bị từ chối.
 - Không mô phỏng lưu đơn: API commission hiện trả lỗi storage 503 và giữ form khi chưa có đủ DB/BUCKET. Cần nối storage và áp dụng migration trước khi nhận commission.
 - Kiểm tra: Wrangler dry-run không có variables và kiểm tra generated config không chứa D1/R2 placeholder; trường hợp variables sai được kiểm tra riêng. Chưa xác nhận deployment thật trong tài khoản Cloudflare người dùng.
+
+### 2026-10-15 — Rà soát code và sửa lỗi lint
+
+- Chạy TypeScript, ESLint và build để tìm lỗi (người dùng chưa nêu lỗi cụ thể). Sửa lỗi `prefer-const` (`uploaded` → `const`) trong `app/api/commissions/route.ts`; hành vi không đổi.
+- Kiểm tra: `tsc --noEmit` và `run-framework.mjs build` pass trước khi sửa. Chưa chạy lại build/lint sau sửa đổi nhỏ này và chưa chạy `verify-commissions.mjs`. Chỉ thay đổi local, chưa commit/deploy.
+- Còn lại, cố ý không đổi: 2 lỗi `react-hooks/set-state-in-effect` và các `no-explicit-any` trong `app/page.tsx` (đọc localStorage/hash sau hydrate), cùng cảnh báo `<img>`.
+
+### 2026-10-15 — Đổi email Contact
+
+- Theo yêu cầu người dùng, đổi email Contact thành `catbyalwaysalele@gmail.com` (3 chỗ trong `app/page.tsx`: hiển thị và link mailto), cập nhật `README.md`, `AGENTS.md` và `../AGENTS.md`. Mục nhật ký 2026-10-08 giữ nguyên email cũ vì là lịch sử. Email Git không đổi.
+- Kiểm tra: grep xác nhận không còn email cũ ngoài nhật ký lịch sử; TypeScript và build chạy lại bên dưới. Chưa deploy; Cloudflare build chạy sau push và chưa được xác nhận.
 
 ### 2026-10-08 — Thêm email Contact
 

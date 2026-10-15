@@ -5,7 +5,7 @@ export async function POST(request:Request) {
   const origin=request.headers.get('origin');
   if(origin && origin!==new URL(request.url).origin) return fail('Invalid request origin.',403);
   if(Number(request.headers.get('content-length')||0)>27*1024*1024) return fail('Attachments must total less than 25 MB.',413);
-  let uploaded:string[]=[];
+  const uploaded:string[]=[];
   let bucket:ReturnType<typeof storage>['bucket']|undefined;
   try {
     const form=await request.formData();
